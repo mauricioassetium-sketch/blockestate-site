@@ -27,5 +27,5 @@ Notas que conviene no perder de vista:
   El fichero se usa sin modificar.
 - Los **nombres** de las inmobiliarias del sandbox se cambiaron a los reales en la base
   (`datos/sandbox-empresas-reales.sql`), porque la lista de Developers solo enseña quien tiene stock
-  publicado. **NDC Development LLC y Marina Estates siguen siendo nuestras** (marcas dibujadas aquí):
+  publicado. **LNRE Development LLC y Marina Estates siguen siendo nuestras** (marcas dibujadas aquí):
   no son empresas reales y no llevan logotipo ajeno.

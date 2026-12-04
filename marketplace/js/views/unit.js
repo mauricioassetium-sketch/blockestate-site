@@ -379,7 +379,7 @@ export async function viewUnit(id) {
             <p class="ruta-nota">Where the exchange runs through DVA, three banks (HSBC, Zand and Mashreq)
               settle in parallel and, with the property's token through Ctrl+Alt, the registered transfer
               happens the same day.</p>
-            <p class="ruta-nota">BlockEstate (NDC) orchestrates and charges for crossing the river. It never
+            <p class="ruta-nota">BlockEstate (LNRE) orchestrates and charges for crossing the river. It never
               holds your money and no machine approves anything: the KYC is read by a person and a payment is
               released by an authorised human.</p>
           </div>

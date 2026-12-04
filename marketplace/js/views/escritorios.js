@@ -17,13 +17,13 @@ const view = () => document.getElementById('view');
 /** The demo's book for the broker: his clients, his holds, his codes and what he has earned. */
 const LIBRO_BROKER = {
   yo: {
-    nombre: 'Omar Haddad', organizacion: 'NDC Development LLC', codigo: 'BROKER-ALPHA',
+    nombre: 'Omar Haddad', organizacion: 'LNRE Development LLC', codigo: 'BROKER-ALPHA',
     canal: 'Broker', desde: '2026-03-14', licencia: 'DED-100001',
     correo: 'omar@alpha-realty.ae', telefono: '+971 50 000 0000',
-    // Lo que NDC comprobó de él, que es lo que le deja vender. La identificación la decide una
-    // persona de NDC y aquí solo se lee: el escritorio no verifica nada.
+    // Lo que LNRE comprobó de él, que es lo que le deja vender. La identificación la decide una
+    // persona de LNRE y aquí solo se lee: el escritorio no verifica nada.
     kyc: {
-      estado: 'approved', verificado_por: 'NDC',
+      estado: 'approved', verificado_por: 'LNRE',
       revisado_en: '2026-03-12', vigencia: '2027-03-12',
       metodo: 'Identity document and selfie, checked by hand',
       documento: 'Emirates ID 784-****-****-1',
@@ -57,14 +57,14 @@ const LIBRO_CREADOR = {
   yo: {
     nombre: 'Sara N.', codigo: 'CREATOR-SKY', canal: 'Content creator',
     desde: '2026-09-02', correo: 'sara@example.ae', telefono: '+971 55 000 0000',
-    // Lo que le falta para poder cobrar: la cuenta la aprueba NDC y a la persona la identifica
-    // NDC, a mano. Mientras eso no pase, no hay nada que soltar.
+    // Lo que le falta para poder cobrar: la cuenta la aprueba LNRE y a la persona la identifica
+    // LNRE, a mano. Mientras eso no pase, no hay nada que soltar.
     kyc: {
       estado: 'pending', aprobado: false, identificado: false,
       revisado_en: null, vigencia: null,
       metodo: 'Identity document and selfie, checked by hand',
       documento: 'Not filed yet',
-      notas: 'The account is waiting for NDC. Nothing is released before the account is approved and '
+      notas: 'The account is waiting for LNRE. Nothing is released before the account is approved and '
         + 'the person is identified.',
     },
     canales: ['Instagram', 'X'],
@@ -209,7 +209,7 @@ export async function viewBroker() {
           <li>See the buyer's identity papers.</li>
           <li>See another broker's clients, codes or sales.</li>
           <li>Show a draft, a suspended listing, or a price that is not the published one.</li>
-          <li>Decide an identity check: that is NDC's, in person, and this desk only reads the outcome.</li>
+          <li>Decide an identity check: that is LNRE's, in person, and this desk only reads the outcome.</li>
         </ul>
       </section>
 
@@ -263,17 +263,17 @@ function viewCreadorPrograma() {
         </div>
         <div class="desk-sellos">
           <button type="button" class="btn-primario" id="entrar">Sign in</button>
-          <a class="btn-ghost" href="mailto:info@blockestate.ae?subject=Creator%20programme">Talk to NDC</a>
+          <a class="btn-ghost" href="mailto:info@blockestate.ae?subject=Creator%20programme">Talk to LNRE</a>
         </div>
       </div>
 
       <div class="desk-saldo">
         <div class="desk-saldo-fila tres">
-          <div class="desk-bloque"><span>Per approved lead</span><b>AED 120</b><i>the month the buyer passes NDC</i></div>
+          <div class="desk-bloque"><span>Per approved lead</span><b>AED 120</b><i>the month the buyer passes LNRE</i></div>
           <div class="desk-bloque"><span>Per sale</span><b>0.8 %</b><i>of the price, when it closes inside the 90 day window</i></div>
           <div class="desk-bloque total"><span>Leader</span><b>+0.10 %</b><i>for a year</i></div>
         </div>
-        <p class="desk-pie">Two payments: <b>AED 120 for every lead NDC approves</b> and <b>0.8 % of the price</b> when the sale closes. If the buyer closes outside the 90 day window, the sale belongs to the platform and pays no commission. The statement is issued and paid with a bank reference.</p>
+        <p class="desk-pie">Two payments: <b>AED 120 for every lead LNRE approves</b> and <b>0.8 % of the price</b> when the sale closes. If the buyer closes outside the 90 day window, the sale belongs to the platform and pays no commission. The statement is issued and paid with a bank reference.</p>
       </div>
 
       <div class="desk-dos">
@@ -289,7 +289,7 @@ function viewCreadorPrograma() {
           <header>${ico('campana', 15)}<h2>How it works</h2></header>
           <ul class="desk-aviso-lista">
             <li><b>1 · You get a code</b><span>and a link. Quote it at the reservation.</span></li>
-            <li><b>2 · The buyer passes NDC</b><span>the lead is approved and 120 AED are accrued to you.</span></li>
+            <li><b>2 · The buyer passes LNRE</b><span>the lead is approved and 120 AED are accrued to you.</span></li>
             <li><b>3 · The sale closes</b><span>your 0.8 % is frozen and shows as Pending.</span></li>
             <li><b>4 · You get paid</b><span>leads at the month close, commissions with the statement, always with a reference.</span></li>
             <li><b>There is no tree below you</b><span>if you are a creator: you are paid for your own sales, nobody else's.</span></li>
@@ -336,13 +336,13 @@ function viewCreadorDemo() {
         </div>
         <button type="button" class="sello-kyc${puedeCobrar ? ' ok' : ''}" id="abrir-kyc" aria-haspopup="dialog">
           ${ico('sello', 15)}
-          <span>${k.aprobado ? `Approved by ${esc(k.verificado_por ?? 'NDC')}` : 'Waiting for NDC'}</span>
+          <span>${k.aprobado ? `Approved by ${esc(k.verificado_por ?? 'LNRE')}` : 'Waiting for LNRE'}</span>
           <i>${k.identificado ? 'identified' : 'not identified'}</i>
         </button>
       </div>
 
       <div class="desk-aviso">
-        <b>Before anything is paid:</b> the account has to be approved by NDC, and the person identified.
+        <b>Before anything is paid:</b> the account has to be approved by LNRE, and the person identified.
         ${puedeCobrar ? '' : 'Today this account is <b>not approved</b>, so nothing can be released.'}
       </div>
 
@@ -358,7 +358,7 @@ function viewCreadorDemo() {
           <header>${ico('campana', 15)}<h2>What needs you</h2></header>
           <ul class="desk-aviso-lista">
             ${k.aprobado ? '' : `<li><b>The account is not approved</b>
-              <span>NDC approves the account by hand. Until then no sale can be attributed to this code,
+              <span>LNRE approves the account by hand. Until then no sale can be attributed to this code,
               and nothing is released.</span></li>`}
             ${k.identificado ? '' : `<li><b>The person is not identified</b>
               <span>Before any money moves, the person behind the code is identified. It is done by hand,
@@ -423,7 +423,7 @@ function viewCreadorDemo() {
       <section class="desk-panel">
         <header>${ico('permiso', 15)}<h2>What a creator cannot do</h2></header>
         <ul class="desk-limites">
-          <li>Act as a broker: the regulated act is NDC's, and it is done under its licence.</li>
+          <li>Act as a broker: the regulated act is LNRE's, and it is done under its licence.</li>
           <li>Take the buyer's identity papers, or ask for them.</li>
           <li>Promise a price, a discount or a closing date.</li>
           <li>Publish a listing, or use a draft or a suspended one.</li>
@@ -454,7 +454,7 @@ function viewCreadorDemo() {
 
 /* ------------------------------------------------------------------ la ficha de verificación
  * La misma ventana para el bróker y para el creador: quién es, quién lo comprobó, cuándo, hasta
- * cuándo vale y qué documento hay, con el aviso de que aquí no se decide nada. La decisión es de NDC,
+ * cuándo vale y qué documento hay, con el aviso de que aquí no se decide nada. La decisión es de LNRE,
  * hecha por una persona (CD-008), y el número del documento va enmascarado.
  */
 function abrirFichaVerificacion(yo, tipo = 'broker') {
@@ -462,9 +462,9 @@ function abrirFichaVerificacion(yo, tipo = 'broker') {
   const iniciales = String(yo.nombre ?? '').split(/\s+/).slice(0, 2).map((p) => p[0] ?? '').join('').toUpperCase();
   const filas = tipo === 'creator'
     ? [
-      ['Account', k.aprobado ? 'Approved' : 'Waiting for NDC', k.aprobado],
+      ['Account', k.aprobado ? 'Approved' : 'Waiting for LNRE', k.aprobado],
       ['Person', k.identificado ? 'Identified' : 'Not identified yet', k.identificado],
-      ['Decided by', 'NDC, by hand', false],
+      ['Decided by', 'LNRE, by hand', false],
       ['Checked on', k.revisado_en ? date(k.revisado_en) : 'Not yet', false],
       ['Valid until', k.vigencia ? date(k.vigencia) : 'Not yet', false],
       ['Method', k.metodo ?? 'Identity document and selfie, checked by hand', false],
@@ -474,7 +474,7 @@ function abrirFichaVerificacion(yo, tipo = 'broker') {
     ]
     : [
       ['State', k.estado === 'approved' ? 'Approved' : 'Pending', k.estado === 'approved'],
-      ['Decided by', `${k.verificado_por ?? 'NDC'}, by hand`, false],
+      ['Decided by', `${k.verificado_por ?? 'LNRE'}, by hand`, false],
       ['Checked on', k.revisado_en ? date(k.revisado_en) : 'Not yet', false],
       ['Valid until', k.vigencia ? date(k.vigencia) : 'Not yet', false],
       ['Method', k.metodo ?? '', false],
@@ -503,7 +503,7 @@ function abrirFichaVerificacion(yo, tipo = 'broker') {
             ${filas.map(([etiqueta, valor, bueno]) => `<dt>${esc(etiqueta)}</dt><dd${bueno ? ' class="ok"' : ''}>${esc(valor)}</dd>`).join('')}
           </dl>
           <p class="kyc-nota">${esc(k.notas ?? '')}</p>
-          <p class="kyc-aviso">This desk only reads it. The decision is NDC's, made by a person, and
+          <p class="kyc-aviso">This desk only reads it. The decision is LNRE's, made by a person, and
             nothing here approves or releases anything.</p>
         </div>
       </div>
@@ -631,7 +631,7 @@ function viewCreadorVivo(d) {
         <div class="desk-bloque">
           <span>Available to withdraw</span>
           <b>${esc(p.pendiente_aed ?? 'AED 0.00')}</b>
-          <i>statement issued, waiting for NDC to pay</i>
+          <i>statement issued, waiting for LNRE to pay</i>
         </div>
         <div class="desk-bloque">
           <span>Pending</span>
@@ -655,7 +655,7 @@ function viewCreadorVivo(d) {
         </div>
       </div>
       <p class="desk-pie" style="margin-top:10px"><button type="button" class="btn-ghost" id="bajar-extracto">Statement (PDF)</button></p>
-      <p class="desk-pie">NDC issues the statement by hand and pays it. Nothing is released before the account is approved and the person identified.${aprobado ? '' : ' <b>This account is not approved yet.</b>'}
+      <p class="desk-pie">LNRE issues the statement by hand and pays it. Nothing is released before the account is approved and the person identified.${aprobado ? '' : ' <b>This account is not approved yet.</b>'}
         ${prog.pool_fils ? ` Pool so far: <b>${esc(money(prog.pool_fils))}</b>.` : ''}</p>
     </div>`;
 
@@ -676,7 +676,7 @@ function viewCreadorVivo(d) {
 
 
   // Lo que trae su código y lo que ha firmado: sin los tres contratos, el código no paga.
-  const CONTRATO = { ndc: 'NDC · brokerage', blockestate: 'BlockEstate · platform', ustar: 'USTAR · marketing' };
+  const CONTRATO = { ndc: 'LNRE · brokerage', blockestate: 'BlockEstate · platform', ustar: 'USTAR · marketing' };
 
   const trafico = () => {
     const t = d.trafico ?? { visitas_30d: 0, visitas_7d: 0, por_codigo: [] };
@@ -739,7 +739,7 @@ function viewCreadorVivo(d) {
                ${esLider ? '<li><b>Plus 0.10 % for twelve months</b><span>on your own code, never from your team.</span></li>' : ''}`
             : `<li><b>You keep ${propio ? pct(propio.pb) : '1.00 %'}</b><span>of every sale through ${esc(codigo)}. The channel pays 1.00 % in total.</span></li>
                ${ajeno ? `<li><b>${pct(ajeno.pb)} goes to ${d.traido_por ? esc(d.traido_por) : 'who brought you'}</b><span>it is theirs, not deducted from you.</span></li>` : '<li><b>You came alone</b><span>the whole 1.00 % is yours.</span></li>'}`}
-          <li><b>Paid by BlockEstate</b><span>out of the influencer channel, once NDC approves the statement.</span></li>
+          <li><b>Paid by BlockEstate</b><span>out of the influencer channel, once LNRE approves the statement.</span></li>
         </ul>
       </section>
 
@@ -748,10 +748,10 @@ function viewCreadorVivo(d) {
         <ul class="desk-aviso-lista">
           ${(d.falta_para_cobrar ?? []).map((f) => `<li><b>Missing</b><span>${esc(f)}</span></li>`).join('')
             || '<li><b>Nothing</b><span>Your account is ready and your sales are counted.</span></li>'}
-          <li><b>Statement</b><span>Issued by NDC by hand. You can ask about it at any time.</span></li>
+          <li><b>Statement</b><span>Issued by LNRE by hand. You can ask about it at any time.</span></li>
         </ul>
         <div class="desk-acciones">
-          <a class="btn-ghost" href="mailto:info@blockestate.ae?subject=${encodeURIComponent('Statement · ' + (codigo || nombre))}">Ask NDC about a statement</a>
+          <a class="btn-ghost" href="mailto:info@blockestate.ae?subject=${encodeURIComponent('Statement · ' + (codigo || nombre))}">Ask LNRE about a statement</a>
         </div>
       </section>
     </div>`;
@@ -809,18 +809,18 @@ function viewCreadorVivo(d) {
         <header>${ico('sello', 15)}<h2>How the money reaches you</h2></header>
         <ul class="desk-aviso-lista">
           <li><b>1 · Sale closes</b><span>the split is frozen, and your part shows as Pending.</span></li>
-          <li><b>2 · NDC issues the statement</b><span>by hand, at the close of the month. It becomes Available.</span></li>
+          <li><b>2 · LNRE issues the statement</b><span>by hand, at the close of the month. It becomes Available.</span></li>
           <li><b>3 · Payment</b><span>a bank transfer with a reference. It shows as Paid here.</span></li>
           <li><b>Identification</b><span>nothing moves before your KYC is approved. ${aprobado ? 'Yours is.' : 'Yours is not yet.'}</span></li>
         </ul>
         <div class="desk-acciones">
-          <a class="btn-ghost" href="mailto:info@blockestate.ae?subject=${encodeURIComponent('Payment details · ' + (codigo || nombre))}">Send payment details to NDC</a>
+          <a class="btn-ghost" href="mailto:info@blockestate.ae?subject=${encodeURIComponent('Payment details · ' + (codigo || nombre))}">Send payment details to LNRE</a>
           <button type="button" class="btn-ghost" id="bajar-csv-2">Download sales CSV</button>
         </div>
       </section>
       <section class="desk-panel">
         <header>${ico('campana', 15)}<h2>Statements</h2></header>
-        <p class="muted" style="padding:14px 16px">No statement yet. When NDC issues one it will appear here, with its amount and its reference.</p>
+        <p class="muted" style="padding:14px 16px">No statement yet. When LNRE issues one it will appear here, with its amount and its reference.</p>
       </section>
     </div>`;
 
@@ -976,7 +976,7 @@ function viewCreadorVivo(d) {
       </section>`;
   };
 
-  /* ---- Profile: the face, the data, and the KYC NDC reviews ---- */
+  /* ---- Profile: the face, the data, and the KYC LNRE reviews ---- */
   const perfilHTML = () => {
     const c = estado.cuenta;
     if (!c) return cargando('your profile');
@@ -984,7 +984,7 @@ function viewCreadorVivo(d) {
     const k = c.kyc;
     const estadoKyc = p.kyc_estado === 'aprobado' ? 'ok' : k?.estado === 'pendiente' ? 'neu' : 'amb';
     const etiquetaKyc = p.kyc_estado === 'aprobado' ? 'KYC approved'
-      : k?.estado === 'pendiente' ? 'under review by NDC'
+      : k?.estado === 'pendiente' ? 'under review by LNRE'
         : k?.estado === 'rechazado' ? 'needs a fix' : 'not sent';
 
     const iniciales = (p.nombre ?? '')
@@ -994,7 +994,7 @@ function viewCreadorVivo(d) {
       ? `<section class="desk-panel">
            <header>${ico('fecha', 15)}<h2>Your submissions</h2></header>
            <div class="desk-tablas"><table class="tabla">
-             <thead><tr><th>Sent</th><th>State</th><th>NDC said</th></tr></thead>
+             <thead><tr><th>Sent</th><th>State</th><th>LNRE said</th></tr></thead>
              <tbody>${c.kyc_historial.map((h) => `<tr><td>${fecha(h.creada_en)}</td>
                <td><span class="pastilla ${h.estado === 'aprobado' ? 'ok' : h.estado === 'pendiente' ? 'neu' : 'amb'}">${esc(h.estado)}</span></td>
                <td>${esc(h.motivo ?? '—')}</td></tr>`).join('')}</tbody>
@@ -1009,9 +1009,9 @@ function viewCreadorVivo(d) {
           <span class="pastilla ${estadoKyc}" style="margin-left:auto">${etiquetaKyc}</span>
         </header>
         ${k?.estado === 'rechazado' && k.motivo
-          ? `<p class="desk-panel-nota" style="color:#a33">NDC asked for a fix: ${esc(k.motivo)}</p>` : ''}
+          ? `<p class="desk-panel-nota" style="color:#a33">LNRE asked for a fix: ${esc(k.motivo)}</p>` : ''}
         ${k?.estado === 'pendiente'
-          ? `<p class="desk-panel-nota">Sent ${fecha(k.creada_en)}. NDC reviews it by hand; you are told here when they decide.</p>` : ''}
+          ? `<p class="desk-panel-nota">Sent ${fecha(k.creada_en)}. LNRE reviews it by hand; you are told here when they decide.</p>` : ''}
 
         <div class="cuenta-ficha">
           <div class="cuenta-cara">
@@ -1032,7 +1032,7 @@ function viewCreadorVivo(d) {
 
       <section class="desk-panel">
         <header>${ico('pluma', 15)}<h2>Your data</h2>
-          <span class="muted" style="margin-left:auto">NDC reviews every change</span>
+          <span class="muted" style="margin-left:auto">LNRE reviews every change</span>
         </header>
         <div class="dev-form" style="padding:16px">
           <div class="cuenta-par">
@@ -1073,7 +1073,7 @@ function viewCreadorVivo(d) {
           </label>
           <p class="muted" id="kyc-doc-estado" style="margin:0">${p.documento_numero ? 'You can send the same document again if it changed.' : 'Upload the page with your photograph and number.'}</p>
           <div class="desk-acciones">
-            <button type="button" class="btn-primario" id="kyc-enviar"${estado.ocupado ? ' disabled' : ''}>${k?.estado === 'pendiente' ? 'Send it again' : 'Send to NDC'}</button>
+            <button type="button" class="btn-primario" id="kyc-enviar"${estado.ocupado ? ' disabled' : ''}>${k?.estado === 'pendiente' ? 'Send it again' : 'Send to LNRE'}</button>
           </div>
         </div>
       </section>
@@ -1235,7 +1235,7 @@ function viewCreadorVivo(d) {
         if (etiqueta) etiqueta.textContent = 'Uploading the document…';
         const up = await api.subirImagen(f);
         estado.docUrl = up.url;
-        if (etiqueta) etiqueta.textContent = 'Document uploaded. Send it to NDC below.';
+        if (etiqueta) etiqueta.textContent = 'Document uploaded. Send it to LNRE below.';
       } catch (e) {
         estado.panelErr = e?.message ?? 'The document did not upload.';
         render();
@@ -1271,7 +1271,7 @@ function viewCreadorVivo(d) {
         await api.creadorKyc(cuerpo);
         await cargarCuenta();
         estado.docUrl = null;
-        estado.ok = 'Sent to NDC. You keep working while they review it; withdrawals unlock when they approve.';
+        estado.ok = 'Sent to LNRE. You keep working while they review it; withdrawals unlock when they approve.';
       } catch (e) {
         estado.panelErr = e?.message ?? 'The identification was not sent.';
       } finally {

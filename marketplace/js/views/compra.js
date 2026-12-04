@@ -113,7 +113,7 @@ async function conCaja(activo, pinta, titulo = '') {
   } catch {
     view().innerHTML = `<div class="lab"><span>Developer portal</span><span class="dash"></span></div>
       <section class="mod"><header>${ico('llave', 15)}<h4>A developer account is needed</h4></header>
-      <p class="note">This door belongs to an organisation that has been through NDC's review.
+      <p class="note">This door belongs to an organisation that has been through LNRE's review.
       <a href="#/login">Sign in</a> with a developer account to see its book.</p></section>`;
     return;
   }

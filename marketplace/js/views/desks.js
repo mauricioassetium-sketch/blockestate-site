@@ -4,7 +4,7 @@
  * Four actors sell a developer's inventory and each one is paid differently, so each one reads a
  * different book: the developer pays for the sale and watches what each channel costs; the agency
  * lives on the margin of its commission and cannot see another agency's clients; the broker only sees
- * the deals his own codes brought; NDC, as principal agency, reads the whole network in aggregate.
+ * the deals his own codes brought; LNRE, as principal agency, reads the whole network in aggregate.
  *
  * The screens are drawn with the marketplace's own kit — the same rail, the same grouped menu, the
  * same cards, tables and canvases as the developer portal — because they are the same product.
@@ -198,7 +198,7 @@ export async function viewDevCanales() {
     </section>
     ${tarjeta({
     titulo: 'Where the fee goes', icono: 'grupo', id: 'd-canales-reparto',
-    nota: 'The fee of every channel, split between the agency, NDC, BlockEstate, Verysset, the network and the creator.',
+    nota: 'The fee of every channel, split between the agency, LNRE, BlockEstate, Verysset, the network and the creator.',
   })}`;
 
   view().innerHTML = cascaron(d, '#/dev/channels', cuerpo, '', 'Channels');
@@ -211,7 +211,7 @@ export async function viewDevCanales() {
       { formato: (n) => `${Number(n).toFixed(2)} %` });
   }
   const QUIEN = {
-    agencia_fils: 'Agency', ndc_fils: 'NDC', blockestate_fils: 'BlockEstate',
+    agencia_fils: 'Agency', ndc_fils: 'LNRE', blockestate_fils: 'BlockEstate',
     ustar_fils: 'USTAR', verysset_fils: 'Verysset', influencer_fils: 'Creator',
   };
   const rep = canales.reduce((acc, x) => {
@@ -278,7 +278,7 @@ export async function viewDevAgencias() {
           </tbody>
         </table>
       </div>
-      <p class="note">The <b>principal agency</b> is NDC, and it cannot be taken off the panel. Every other
+      <p class="note">The <b>principal agency</b> is LNRE, and it cannot be taken off the panel. Every other
         seat is yours to open and to close; a seat that closes is archived, never deleted, because its
         deals keep belonging to it.</p>
     </section>
@@ -323,7 +323,7 @@ export async function viewDevAgencias() {
         <div class="dev-form-2">
           <div><label for="agencia-pb">Commission (basis points)</label>
             <input id="agencia-pb" name="monto_pb" type="number" value="200" min="0" max="2000" step="25">
-            <small class="muted">200 = 2.00 % of the price. The NDC envelope runs at 400.</small></div>
+            <small class="muted">200 = 2.00 % of the price. The LNRE envelope runs at 400.</small></div>
           <div><label for="agencia-peaje">Toll to BlockEstate (basis points)</label>
             <input id="agencia-peaje" name="peaje_pb" type="number" value="50" min="0" max="500" step="10">
             <small class="muted">50 = 0.50 %, taken out of the commission.</small></div>
@@ -573,7 +573,7 @@ export async function viewAgencia({ query } = {}) {
       </div>
       <div class="dev-form-2">
         <div><label for="pago-concepto">Concept</label>
-          <input id="pago-concepto" name="concepto" maxlength="200" placeholder="e.g. NDC Hills — first half"></div>
+          <input id="pago-concepto" name="concepto" maxlength="200" placeholder="e.g. LNRE Hills — first half"></div>
         <div class="a-pago-pie"><button class="btn green" type="submit">${ico('moneda', 15)} Record the payout</button></div>
       </div>
     </form>
@@ -1158,13 +1158,13 @@ export async function viewBrokerDesk({ query } = {}) {
   }
 }
 
-/* ------------------------------------------------------------------------ NDC */
+/* ------------------------------------------------------------------------ LNRE */
 
 export async function viewNdc({ query } = {}) {
   let d;
   try {
     d = await api.ndcMe();
-  } catch (e) { puerta(e, 'NDC · network console'); return; }
+  } catch (e) { puerta(e, 'LNRE · network console'); return; }
 
   const r = d.resumen ?? {};
   const caja = d.caja ?? {};
@@ -1195,25 +1195,25 @@ export async function viewNdc({ query } = {}) {
 
   const grupos = [
     ['The network', [
-      ['#/ndc', 'Overview', 'pulso'],
-      ['#/ndc?t=developers', 'Developers', 'edificio', red.length],
+      ['#/lnre', 'Overview', 'pulso'],
+      ['#/lnre?t=developers', 'Developers', 'edificio', red.length],
     ]],
     ['Who sells', [
-      ['#/ndc?t=agencies', 'Agencies', 'grupo', agencias.length],
-      ['#/ndc?t=creators', 'Creators', 'pluma'],
-      ['#/ndc?t=creator-kyc', "Creators' KYC", 'permiso'],
+      ['#/lnre?t=agencies', 'Agencies', 'grupo', agencias.length],
+      ['#/lnre?t=creators', 'Creators', 'pluma'],
+      ['#/lnre?t=creator-kyc', "Creators' KYC", 'permiso'],
     ]],
     ['Demand', [
-      ['#/ndc?t=leads', 'Leads', 'lupa'],
+      ['#/lnre?t=leads', 'Leads', 'lupa'],
     ]],
     ['Money', [
-      ['#/ndc?t=wallet', 'Wallet', 'moneda'],
+      ['#/lnre?t=wallet', 'Wallet', 'moneda'],
     ]],
     ['Inventory', [
-      ['#/ndc?t=projects', 'Projects', 'casa'],
+      ['#/lnre?t=projects', 'Projects', 'casa'],
     ]],
     ['Obligation', [
-      ['#/ndc?t=kyc', 'Compliance', 'sello', kyc.pendientes || undefined],
+      ['#/lnre?t=kyc', 'Compliance', 'sello', kyc.pendientes || undefined],
     ]],
   ];
 
@@ -1277,7 +1277,7 @@ export async function viewNdc({ query } = {}) {
     </section>`;
   } else if (tab === 'creator-kyc') {
     // The creator's identity and the money it releases, in one place: the person sends from their own
-    // desk, NDC decides here, and the withdrawal waits 72 hours whatever anybody clicks.
+    // desk, LNRE decides here, and the withdrawal waits 72 hours whatever anybody clicks.
     const cq = extra.cartera ?? {};
     const rs = cq.resumen ?? {};
     const casos = filas(cq.kyc);
@@ -1399,7 +1399,7 @@ export async function viewNdc({ query } = {}) {
           </table>
         </div>
         <p class="note">A buyer declares who they are and which wallet the money comes from; the decision is
-          NDC's, taken by a person and with a reason. An approval applies at once. A rejection needs a second
+          LNRE's, taken by a person and with a reason. An approval applies at once. A rejection needs a second
           person, so the case stays here until somebody else confirms it.</p>
         <div id="respuesta-kyc" class="msg" hidden></div>`}
       </section>
@@ -1430,18 +1430,18 @@ export async function viewNdc({ query } = {}) {
       const lista = filas(c.creadores);
       cuerpo = `
         ${kpis([
-    ['Signed with NDC', String(rs.firmados_ndc ?? 0), `of ${rs.creadores ?? 0} creators`, true],
+    ['Signed with LNRE', String(rs.firmados_ndc ?? 0), `of ${rs.creadores ?? 0} creators`, true],
     ['Fully signed', String(rs.completos ?? 0), 'the three contracts in place'],
-    ['Waiting on NDC', String(rs.sin_firma_ndc ?? 0), 'the brokerage has not signed'],
+    ['Waiting on LNRE', String(rs.sin_firma_ndc ?? 0), 'the brokerage has not signed'],
     ['Audience', miles(rs.audiencia ?? 0), `${miles(rs.visitas_30d ?? 0)} visits in 30 days`],
     ['Creators earned', aed(rs.devengado_fils), 'their share of the fee', true],
   ])}
         <section class="mod">
-          <header>${ico('pluma', 15)}<h4>The creators who sign with NDC</h4><span>${lista.length}</span></header>
+          <header>${ico('pluma', 15)}<h4>The creators who sign with LNRE</h4><span>${lista.length}</span></header>
           <div class="dev-tabla-caja">
             <table class="dev-tabla apretada">
               <thead><tr><th>Creator</th><th>Where</th>
-                <th>NDC</th><th>BlockEstate</th><th>USTAR</th>
+                <th>LNRE</th><th>BlockEstate</th><th>USTAR</th>
                 <th class="num">Deals</th><th class="num">Earned</th><th></th></tr></thead>
               <tbody>
                 ${lista.length ? lista.map((x) => {
@@ -1473,8 +1473,8 @@ export async function viewNdc({ query } = {}) {
             </table>
           </div>
           <p class="note">A creator is paid on a deal only when the three contracts exist: the brokerage’s,
-            which NDC signs here; BlockEstate’s, which the platform signs; and USTAR’s, which the agency signs.
-            Withdrawing NDC’s signature stops every code of that creator from paying from that moment; the two
+            which LNRE signs here; BlockEstate’s, which the platform signs; and USTAR’s, which the agency signs.
+            Withdrawing LNRE’s signature stops every code of that creator from paying from that moment; the two
             already signed are left as they were, because this console does not speak for them.</p>
           <div id="respuesta-creador" class="msg" hidden></div>
         </section>`;
@@ -1568,9 +1568,9 @@ export async function viewNdc({ query } = {}) {
   ])}
         <div class="dev-dos">
           <section class="mod">
-            <header>${ico('moneda', 15)}<h4>NDC’s line</h4></header>
+            <header>${ico('moneda', 15)}<h4>LNRE’s line</h4></header>
             <dl class="kv">
-              <dt>NDC deals</dt><dd>${miles(li.deals ?? 0)}<small>attributed to its own seats</small></dd>
+              <dt>LNRE deals</dt><dd>${miles(li.deals ?? 0)}<small>attributed to its own seats</small></dd>
               <dt>Deals with a fee</dt><dd>${miles(li.con_snapshot ?? 0)}<small>the whole network, where the line is read</small></dd>
               <dt>GDV behind them</dt><dd>${li.gdv_aed ?? aed(0)}</dd>
               <dt>Commission</dt><dd>${li.comision_aed ?? aed(0)}</dd>
@@ -1777,16 +1777,16 @@ export async function viewNdc({ query } = {}) {
     nota: 'The distribution ledger: what every party was paid, across the whole network.',
   })}
         <section class="mod">
-          <header>${ico('moneda', 15)}<h4>NDC’s own line</h4></header>
+          <header>${ico('moneda', 15)}<h4>LNRE’s own line</h4></header>
           <dl class="kv">
             <dt>Deals attributed</dt><dd>${propia.deals ?? 0}</dd>
             <dt>GDV</dt><dd>${aed(propia.gdv_fils)}</dd>
-            <dt>NDC commission</dt><dd>${aed(propia.comision_fils)}</dd>
+            <dt>LNRE commission</dt><dd>${aed(propia.comision_fils)}</dd>
             <dt>Share of the fee</dt><dd>${pct(propia.parte_del_fee_pb)}</dd>
           </dl>
           <p class="note">${Number(propia.deals ?? 0) === 0
-    ? 'No deal is attributed to NDC’s own seats yet: the envelope is in place and every agency code still has to bring its first sale.'
-    : 'The envelope is NDC’s line: 4.00 % of the price on the deals its own seats brought.'}</p>
+    ? 'No deal is attributed to LNRE’s own seats yet: the envelope is in place and every agency code still has to bring its first sale.'
+    : 'The envelope is LNRE’s line: 4.00 % of the price on the deals its own seats brought.'}</p>
         </section>
       </div>
       <section class="mod">
@@ -1809,11 +1809,11 @@ export async function viewNdc({ query } = {}) {
   }
 
   view().innerHTML = armazon({
-    kicker: 'NDC · network console',
-    nombre: 'NDC, principal agency',
+    kicker: 'LNRE · network console',
+    nombre: 'LNRE, principal agency',
     sub: 'the 4 % envelope · the KYC obligation · the whole network',
     grupos,
-    activo: tab === 'network' ? '#/ndc' : `#/ndc?t=${tab}`,
+    activo: tab === 'network' ? '#/lnre' : `#/lnre?t=${tab}`,
     titulo: {
       network: 'The network',
       developers: 'Developers',
@@ -1838,7 +1838,7 @@ export async function viewNdc({ query } = {}) {
           ? `${pct(pb)} of the price, on ${caja.con_snapshot} of ${caja.comisiones} deals with a fee`
           : `${pct(pb)} of the price`;
       })(), true],
-    ['NDC line', aed(r.ndc_fils), `${propia.deals ?? 0} attributed deals`, true],
+    ['LNRE line', aed(r.ndc_fils), `${propia.deals ?? 0} attributed deals`, true],
     ['Waiting on KYC', String(kyc.pendientes ?? 0), `${kyc.tarde ?? 0} late`],
   ])}
       ${cuerpo}
@@ -1871,7 +1871,7 @@ export async function viewNdc({ query } = {}) {
     }
   }
 
-  // A signature is NDC's alone. The button says what it will do before it is pressed, and the desk is
+  // A signature is LNRE's alone. The button says what it will do before it is pressed, and the desk is
   // re-read afterwards: the count of signed creators and the money behind them both move with it.
   if (tab === 'creators') {
     const decir = (texto, ok) => {
@@ -2115,7 +2115,7 @@ export async function viewInvitacion({ params }) {
     ? 'Your RERA number is checked before the seat is activated. Until then you sell on probation.'
     : tipo === 'broker'
       ? 'You join under the licence of the agency that sent the link, and the platform issues your code.'
-      : 'The KYB case opens when you sign and NDC decides it by hand. Nothing goes live before that.'}</p>
+      : 'The KYB case opens when you sign and LNRE decides it by hand. Nothing goes live before that.'}</p>
         <div class="dev-form-pie"><button class="btn green" type="submit">Open the desk</button></div>
       </form>
       <div id="respuesta-alta" class="msg" hidden></div>

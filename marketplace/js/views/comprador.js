@@ -144,7 +144,7 @@ function bloqueInicio() {
       <ol>
         <li><b>Reserve the unit.</b> A hold on your name for a few hours, at no cost. The unit leaves
           the market while it lasts.</li>
-        <li><b>Send your documents.</b> NDC checks them by hand — identity is what turns a reservation
+        <li><b>Send your documents.</b> LNRE checks them by hand — identity is what turns a reservation
           into a purchase.</li>
         <li><b>Pay the deposit.</b> In USDT, BTC or ETH, settled in dirhams the same day. The balance
           follows the same road, and the title arrives about 30 days after settlement.</li>
@@ -250,7 +250,7 @@ function secOverview(d) {
 
   const identidad = d.id.kyc_estado !== 'approved' ? `
     <div class="desk-aviso buyer-aviso">
-      <p><b>Your identity is not approved yet.</b> NDC checks the documents by hand; the deposit is not
+      <p><b>Your identity is not approved yet.</b> LNRE checks the documents by hand; the deposit is not
       asked for until the check is approved. Nothing is lost — the purchase waits.</p>
       <a class="btn-ghost" href="#/contact">Send the documents</a>
     </div>` : '';

@@ -128,7 +128,7 @@ async function entrar(sesion) {
   // on the catalogue, with their desk one link away and nothing pointing at it.
   if (rol === 'ustar') return go('/creator-agency');
   if (rol === 'creador_contenido') return go('/creator');
-  if (rol === 'ndc' || rol === 'platform_administrator') return go('/ndc');
+  if (rol === 'ndc' || rol === 'platform_administrator') return go('/lnre');
   // The buyer has a desk of their own: the counters, the next step on each purchase and the alerts.
   if (rol === 'comprador') return go('/buyer');
   return go('/');

@@ -73,7 +73,7 @@ export function viewAbout() {
         + `verified by Verysset, orchestrates the payment, and follows the purchase through to the `
         + `registration of the title. The contract price is always in dirhams; the digital asset figure is an `
         + `equivalent with an expiry, never a fixed price.</p>`],
-      ['Who is behind it', `<p>NDC operates the marketplace: it brings the developers in, reviews `
+      ['Who is behind it', `<p>LNRE operates the marketplace: it brings the developers in, reviews `
         + `listings, checks the buyer\u2019s identity by hand and handles the exceptions. The platform `
         + `is built and owned by Aradina Technologies LLC. Each step of a purchase runs on a licensed `
         + `or contracted provider: the on-chain collection, the licensed exchange from digital assets to `
@@ -98,7 +98,7 @@ export function viewContact() {
     ${canal(ICO_PISO, 'About one property', `Every listing carries the channels the developer or the `
       + `agency opened: Telegram, WhatsApp or email. Those go to them, not to us — for anything about `
       + `the unit itself: viewings, handover, the building.`)}
-    ${canal(ICO_CARNET, 'The identity check', `Reviewed by hand by NDC. We write to you from the `
+    ${canal(ICO_CARNET, 'The identity check', `Reviewed by hand by LNRE. We write to you from the `
       + `address above if a document is missing or unclear, and nothing is paid before that check is `
       + `approved.`)}
     ${canal(ICO_LLAVE, 'If you are a developer', `Pre-register your projects from the main site and `
@@ -117,7 +117,7 @@ export function viewTerms() {
     + 'from the rules the product applies to every purchase.')}
   <div class="prosa">
     <p class="prosa-nota">This page describes the marketplace as it works today. The binding wording `
-      + `is being reviewed by NDC\u2019s counsel: where this page and a signed contract disagree, the `
+      + `is being reviewed by LNRE\u2019s counsel: where this page and a signed contract disagree, the `
       + `contract wins. None of this is legal, tax or investment advice.</p>
     ${cuerpo([
       ['The price is in dirhams', `<p>Every listing carries its price in AED, and that is the `
@@ -131,7 +131,7 @@ export function viewTerms() {
       ['One buyer at a time', `<p>A unit can hold one active reservation at a time. While it is `
         + `held, another buyer cannot hold it too.</p>`],
       ['Identity first, then payment', `<p>The identity and the documents are reviewed <b>by hand by `
-        + `NDC</b>. Until that review is approved, no payment instruction is issued.</p>`],
+        + `LNRE</b>. Until that review is approved, no payment instruction is issued.</p>`],
       ['A payment is not a sale until it is reconciled', `<p>A message from a payment provider does `
         + `not complete a purchase on its own: the provider\u2019s state and the conditions of the `
         + `purchase are checked against each other first. An underpayment, an overpayment, a transfer `
@@ -149,7 +149,7 @@ export function viewTerms() {
       ['The price you accept does not move', `<p>The price and any discount you accept are fixed for `
         + `that purchase. If the listing changes afterwards, your purchase is not changed by it.</p>`],
       ['Your data', `<p>We collect what the identity check and the purchase need: your name, your `
-        + `contact details and the documents you send. They are reviewed by hand by NDC and kept with `
+        + `contact details and the documents you send. They are reviewed by hand by LNRE and kept with `
         + `the record of the purchase. We do not sell them, and we do not use them for anything else. `
         + `You can ask what we hold about you, and ask for it to be corrected or removed, by writing `
         + `to the address on the contact page.</p>`],

@@ -60,7 +60,7 @@ const bandaElegida = (min, max) => {
 /* ------------------------------------------------------------------ resale */
 
 /**
- * El estante de reventa. Es otro producto: el vendedor es un propietario con mandato de NDC, la ficha
+ * El estante de reventa. Es otro producto: el vendedor es un propietario con mandato de LNRE, la ficha
  * enseña título comprobado, NOC y gastos al día, y el comprador puede pagar la verificación.
  * Nunca se enseña el número del título: se enseña que se comprobó.
  */
@@ -68,7 +68,7 @@ function tarjetaResale(r) {
   const donde = [r.comunidad, r.emirato].filter(Boolean).join(', ');
   const sello = r.sello
     ? `<span class="sello-cuerpo">Verified by Verysset · until ${esc(String(r.sello.hasta).slice(0, 10))}</span>`
-    : '<span class="sello-cuerpo sin">Title checked by NDC</span>';
+    : '<span class="sello-cuerpo sin">Title checked by LNRE</span>';
   const frases = [
     r.noc_caduca ? `NOC to ${String(r.noc_caduca).slice(0, 10)}` : '',
     r.gastos_comunidad_al_dia ? 'Service charges settled' : '',
@@ -129,10 +129,10 @@ async function verResale(query) {
     const r = await api.resale(filtros);
     const caja = view().querySelector('#resultados');
     if (!r.total) {
-      caja.innerHTML = empty('No resale listing yet. Owner listings appear here once NDC has the mandate and the title.');
+      caja.innerHTML = empty('No resale listing yet. Owner listings appear here once LNRE has the mandate and the title.');
       return;
     }
-    caja.innerHTML = `<p class="sub">${r.total} owner-listed propert${r.total === 1 ? 'y' : 'ies'}, through NDC, the licensed broker.</p>
+    caja.innerHTML = `<p class="sub">${r.total} owner-listed propert${r.total === 1 ? 'y' : 'ies'}, through LNRE, the licensed broker.</p>
       <div class="list">${r.resultados.map(tarjetaResale).join('')}</div>`;
   } catch (e) {
     error(view().querySelector('#resultados'), e);
@@ -251,7 +251,7 @@ export async function viewCatalog() {
               property that is already published, with its verification badge and its date.</p>
             <a class="promo-btn" href="#/register">Ask for your code
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h12M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-            <span class="promo-nota">Accounts are approved by NDC, and no commission is released before that.</span>
+            <span class="promo-nota">Accounts are approved by LNRE, and no commission is released before that.</span>
           </div>
           <div class="promo-art" aria-hidden="true">
             <svg viewBox="0 0 260 180" role="presentation">

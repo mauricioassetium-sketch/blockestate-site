@@ -281,7 +281,7 @@ export function error(container, err) {
 
 /**
  * Las marcas de las inmobiliarias del sandbox, dibujadas aquí. Son nuestras: no son el logotipo de
- * ninguna empresa real. La primera, NDC, es la organización de prueba con la que se trabaja.
+ * ninguna empresa real. La primera, LNRE, es la organización de prueba con la que se trabaja.
  */
 /**
  * Los logotipos REALES de las inmobiliarias que están en la lista, tal y como se pidieron, con
@@ -298,7 +298,7 @@ const LOGOS = {
 };
 
 const MARCAS = {
-  'NDC Development LLC': '<svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" fill="#10222B"/><path d="M9 38V23h6v15zM19 38V11h9v27zM31 38V27h7v11z" fill="#22C55E"/><path d="M21.5 15h4v3h-4zM21.5 21h4v3h-4zM21.5 27h4v3h-4z" fill="#10222B"/></svg>',
+  'LNRE Development LLC': '<svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" fill="#10222B"/><path d="M9 38V23h6v15zM19 38V11h9v27zM31 38V27h7v11z" fill="#22C55E"/><path d="M21.5 15h4v3h-4zM21.5 21h4v3h-4zM21.5 27h4v3h-4z" fill="#10222B"/></svg>',
   'Marina Estates': '<svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" fill="#0E7490"/><path d="M8 29c4-4.2 8-4.2 12 0s8 4.2 12 0 8-4.2 12 0" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round"/><path d="M8 37c4-4.2 8-4.2 12 0s8 4.2 12 0 8-4.2 12 0" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" opacity=".55"/><path d="M24 10v13M24 23l-6-4M24 23l6-4" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg>',
   'Aurora Homes': '<svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" fill="#6D28D9"/><path d="M11 39V25l13-9.5L37 25v14z" fill="#fff"/><path d="M7 24 24 10.5 41 24" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" opacity=".6"/><path d="M20 39v-8h8v8z" fill="#6D28D9"/></svg>',
   'Northbay Developments': '<svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" fill="#1D4ED8"/><path d="M24 7l4.6 12.4L41 24l-12.4 4.6L24 41l-4.6-12.4L7 24l12.4-4.6z" fill="#fff"/><circle cx="24" cy="24" r="3.2" fill="#1D4ED8"/></svg>',

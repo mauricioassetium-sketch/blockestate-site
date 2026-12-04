@@ -55,7 +55,7 @@ const GRUPOS_MENU = [
     ['Developer portal', '#/dev'],
     ['Agency desk', '#/agency'],
     ['Broker desk', '#/broker'],
-    ['NDC network console', '#/ndc'],
+    ['LNRE network console', '#/lnre'],
     ['Creator desk', '#/creator'],
     ['Creator Agency', '#/creator-agency'],
   ]],
@@ -278,7 +278,9 @@ route('/dev/agencies', () => viewDevAgencias());
 route('/broker', ({ query }) => viewBrokerDesk({ query }));
 // The agency's own book, and the console of the principal agency: the same product, another book.
 route('/agency', ({ query }) => viewAgencia({ query }));
-route('/ndc', ({ query }) => viewNdc({ query }));
+route('/lnre', ({ query }) => viewNdc({ query }));
+// Old links to the network console keep working.
+route('/ndc', ({ query }) => { go('/lnre' + (query.toString() ? '?' + query : '')); });
 // The public landing of a link. No session: the link is the permission.
 route('/invite/:token', ({ params }) => viewInvitacion({ params }));
 route('/creator', () => viewCreador());

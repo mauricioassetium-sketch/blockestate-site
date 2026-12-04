@@ -103,7 +103,7 @@ export const api = {
   // scoped to the organisation of the session by the API, never by this layer.
   devMe: () => req('GET', '/me/developer'),
   creadorMe: () => req('GET', '/me/creator'),
-  // The creator's own account: the wallet they are paid into, the identity NDC reviews, and the
+  // The creator's own account: the wallet they are paid into, the identity LNRE reviews, and the
   // withdrawal that lands 72 hours after it is asked for.
   creadorCuenta: () => req('GET', '/me/creator/account'),
   creadorBilletera: (body) => req('PUT', '/me/creator/wallet', { body }),
@@ -161,7 +161,7 @@ export const api = {
     return req('POST', '/documents/upload', { body: fd });
   },
   // The construction side: what each channel costs the developer, the panel of agencies that sells
-  // for it, the agency's own book, the broker's book inside that agency, and NDC's network console.
+  // for it, the agency's own book, the broker's book inside that agency, and LNRE's network console.
   // Every one of them is scoped by the session on the server.
   // Verysset from the developer's side: the device in the flat, the visits and what each costs.
   devVerysset: () => req('GET', '/me/developer/verysset'),
@@ -197,7 +197,7 @@ export const api = {
   ndcSignContract: (id, body) => req('POST', `/me/ndc/creators/${id}/contract`, { body }),
   ndcLeads: () => req('GET', '/me/ndc/leads'),
   ndcKyc: () => req('GET', '/me/ndc/kyc'),
-  // The creator's identity and their money, from NDC's side of the desk.
+  // The creator's identity and their money, from LNRE's side of the desk.
   ndcCreadoresCola: () => req('GET', '/me/ndc/creators/queue'),
   ndcKycCreador: (id, body) => req('POST', `/me/ndc/creators/kyc/${id}/decision`, { body }),
   ndcRetiroCreador: (id, body) => req('POST', `/me/ndc/creators/withdrawals/${id}/decision`, { body }),

@@ -13,7 +13,7 @@
  * Three boundaries are visible in what this portal shows, and they are deliberate:
  *  · **the organisation sees its own book**, never another's (the API scopes it and answers 404);
  *  · **it sees its share of the money**, never the buyer's or anybody else's split;
- *  · **nothing of the buyer's identity check** appears here: that belongs to the buyer and to NDC.
+ *  · **nothing of the buyer's identity check** appears here: that belongs to the buyer and to LNRE.
  *
  * The figures come from the API; this file only decides where each one goes.
  */
@@ -247,7 +247,7 @@ export function cascaron(d, activo, cuerpo, acciones = '', titulo = '') {
 function avisosDeCabecera(yo) {
   const puerta = (yo.estado !== 'approved' || !yo.activo) ? `
     <div class="msg err">This organisation is <b>${esc(yo.estado)}</b>${
-      yo.activo ? '' : ' and switched off'}. Nothing can be published until NDC's review approves
+      yo.activo ? '' : ' and switched off'}. Nothing can be published until LNRE's review approves
       it: the decision is made by hand, and it is not taken here.${
       yo.motivo_revision ? ` Reason given: ${esc(yo.motivo_revision)}.` : ''}</div>` : '';
   const notaDemo = (store.rol() ?? '').startsWith('developer') ? '' : `
@@ -269,7 +269,7 @@ async function conDatos(activo, cuerpo, acciones = '', titulo = '') {
     view().innerHTML = `
       <div class="lab"><span>Developer portal</span><span class="dash"></span></div>
       ${empty('A developer account is needed',
-        'This portal belongs to an organisation that has been through NDC\'s review. Sign in with a '
+        'This portal belongs to an organisation that has been through LNRE\'s review. Sign in with a '
         + 'developer account to see its book.',
         '<p><a class="btn green" href="#/login">Sign in</a></p>')}`;
     void err;
@@ -645,7 +645,7 @@ function cuerpoResumen({ unidades, ventas, proyectos, avisos, marketing }) {
       ${marketing?.cuenta ? `
       <section class="mod">
         <header>${ico('campana', 15)}<h4>Marketing · lead account</h4></header>
-        <p class="note">You pay for the leads that NDC approves, never for the ones that are rejected:
+        <p class="note">You pay for the leads that LNRE approves, never for the ones that are rejected:
           <b>${esc(money(marketing.cuenta.saldo_fils ?? 0))}</b> left.</p>
         <div class="mod-cifras">
           <div><b>${esc(String(marketing.cuenta.aprobados ?? 0))}</b><span>leads approved</span></div>
@@ -801,7 +801,7 @@ export async function viewDevProperties() {
 
 /**
  * Putting a property up. The platform walks it in four steps, and each one is a call of its own: the
- * unit, then the listing over it, then the media, then the submission to NDC's review. Nothing is
+ * unit, then the listing over it, then the media, then the submission to LNRE's review. Nothing is
  * published by this screen: the review is a human decision.
  */
 export async function viewDevNuevaPropiedad() {
@@ -887,7 +887,7 @@ export async function viewDevNuevaPropiedad() {
           </div>
           <label class="dev-ancho">Description
             <textarea name="descripcion" rows="3" placeholder="What is worth saying about it."></textarea></label>
-          <p class="note">The advertising permit is <b>declared, not checked</b>: NDC looks at it when
+          <p class="note">The advertising permit is <b>declared, not checked</b>: LNRE looks at it when
             it reviews the listing.</p>
         </fieldset>
 
@@ -916,7 +916,7 @@ export async function viewDevNuevaPropiedad() {
             <span class="dev-archivo"><input type="file" name="papeles" accept="application/pdf,image/jpeg,image/png" multiple class="solo-lector" data-archivo="papeles"><span class="btn-archivo" role="button" tabindex="0" data-abre="papeles">Choose files</span><span class="archivo-dicho" data-dice="papeles">No file chosen</span></span>
             <span class="note">PDF, JPEG or PNG. <b>This is where Verysset takes what it verifies</b>,
               together with the data of the unit: without the papers there is no verification and no
-              badge. They are private, the buyer never sees them, Verysset and NDC do.</span></label>
+              badge. They are private, the buyer never sees them, Verysset and LNRE do.</span></label>
         </fieldset>
 
         <fieldset data-sec="video">
@@ -998,7 +998,7 @@ export async function viewDevNuevaPropiedad() {
 
         <fieldset data-sec="revision">
           <legend>Before sending it</legend>
-          <p class="note" id="dev-repaso">The property is created as a draft and sent to NDC's review.
+          <p class="note" id="dev-repaso">The property is created as a draft and sent to LNRE's review.
             Checklist loading…</p>
           <div class="dev-repaso" id="dev-repaso-lista"></div>
         </fieldset>
@@ -1006,7 +1006,7 @@ export async function viewDevNuevaPropiedad() {
         <div class="dev-form-pie">
           <button class="btn green" type="submit">${ico('casa', 15)} Put it up</button>
           <span class="note">The unit and the listing are created as drafts, the files are stored, and
-            the listing is sent to NDC's review. Publishing is a human decision and is not taken
+            the listing is sent to LNRE's review. Publishing is a human decision and is not taken
             here.</span>
         </div>
         <ol class="dev-progreso" id="dev-progreso" hidden></ol>
@@ -1097,7 +1097,7 @@ export async function viewDevNuevaPropiedad() {
   });
   calcula();
 
-  /** The docket of what the property carries, so nothing is forgotten before it goes to NDC. */
+  /** The docket of what the property carries, so nothing is forgotten before it goes to LNRE. */
   const repasar = () => {
     const f = Object.fromEntries(new FormData(form));
     const n = (k) => (form.querySelector(`[name="${k}"]`)?.files?.length ?? 0);
@@ -1121,7 +1121,7 @@ export async function viewDevNuevaPropiedad() {
     view().querySelector('#dev-repaso').innerHTML = faltan
       ? `<b>${faltan}</b> thing(s) still missing. Nothing stops the submission, but what is missing is
          what the buyer (and Verysset) will not see.`
-      : 'Everything is there. Sending it puts it in NDC\'s review queue.';
+      : 'Everything is there. Sending it puts it in LNRE\'s review queue.';
   };
   const apunta = (texto, estado = 'on') => {
     progreso.hidden = false;
@@ -1223,15 +1223,15 @@ export async function viewDevNuevaPropiedad() {
         apunta('No papers: Verysset has nothing to verify with, so there will be no badge.', 'ojo');
       }
 
-      // 5 · and to the review: publishing is NDC's decision, not this screen's
-      apunta('Sending it to NDC\'s review…');
+      // 5 · and to the review: publishing is LNRE's decision, not this screen's
+      apunta('Sending it to LNRE\'s review…');
       await api.devListingSubmit(listingId);
       apunta('Done: submitted to review.', 'hecho');
 
       DATOS = null;
       diRespuesta('dev-nueva', true,
         `Unit, listing, ${fotos.length} photograph(s) and ${papeles.length} paper(s) stored. `
-        + `The listing is <b>under NDC's review</b>, publishing is their decision.`);
+        + `The listing is <b>under LNRE's review</b>, publishing is their decision.`);
     } catch (err) {
       apunta('Stopped here.', 'error');
       diRespuesta('dev-nueva', false, err);
@@ -1302,7 +1302,7 @@ export async function viewDevProjects() {
           <header>${ico('pluma', 15)}<h4>New project</h4></header>
           <form class="dev-form" id="dev-nuevo-proyecto">
             <div class="dev-form-2">
-              <label>Name <input name="nombre" required placeholder="NDC Hills II"></label>
+              <label>Name <input name="nombre" required placeholder="LNRE Hills II"></label>
               <label>City <input name="ciudad" required placeholder="Dubai"></label>
               <label>Emirate <input name="emirato" required placeholder="Dubai"></label>
               <label>Community <input name="comunidad" placeholder="Business Bay"></label>
@@ -2186,7 +2186,7 @@ export async function viewDevPuertaAgencia() {
 export async function viewDevBrokers() {
   await conDatos('#/dev/brokers', (x) => {
     const codigos = x.codigos.codigos ?? [];
-    // The developer designates brokers; the channel that NDC approves, the content creator, is not
+    // The developer designates brokers; the channel that LNRE approves, the content creator, is not
     // the developer's to hand out.
     const canales = [['broker', 'Broker'], ['desarrollador', 'Own sales']];
     if (x.codigos.permitido === false) {
@@ -2206,8 +2206,8 @@ export async function viewDevBrokers() {
           one types it. The code is what says who brought the buyer, and it is how the sale is
           attributed; it does not decide the commission (the fee table does), and no payment is
           released before that person's identity is checked. A buyer who arrives <b>without</b> a
-          code still closes: what the broker would have kept stays with the platform and NDC.</p>
-        <p class="note">A <b>content creator</b> is a different door: NDC is the one who approves
+          code still closes: what the broker would have kept stays with the platform and LNRE.</p>
+        <p class="note">A <b>content creator</b> is a different door: LNRE is the one who approves
           them. You can turn one down for your own properties, but you do not issue that code.</p>
         ${barraHerramientas({ sitio: 'Code, name or channel' })}
         <div id="dev-filas-caja"></div>
@@ -2338,12 +2338,12 @@ export async function viewDevAgency() {
       <section class="mod">
         <header>${ico('llave', 15)}<h4>The agency</h4></header>
         <p class="note">The agency is the organisation that sells for you: <b>you bring it and you set
-          the fee it keeps</b>. For a sale it runs, it takes NDC's place as the agency of that sale
+          the fee it keeps</b>. For a sale it runs, it takes LNRE's place as the agency of that sale
           and appoints its own brokers. It never sees the buyer's identity check, and everything it
           does travels through the platform.</p>
         <div class="dev-mini">
           <span><b>2.50%</b> contractual fee · set by the developer</span>
-          <span><b>0.50%</b> toll it pays: <b>0.30%</b> to NDC · <b>0.20%</b> to BlockEstate</span>
+          <span><b>0.50%</b> toll it pays: <b>0.30%</b> to LNRE · <b>0.20%</b> to BlockEstate</span>
         </div>
         <p class="note">Those figures come from the fee table of the platform, the same engine that
           splits every sale, and not from this screen.</p>
@@ -2393,7 +2393,7 @@ export async function viewDevOrg() {
             ${dato('Units on the book', String(suyas.length))}
             ${dato('Projects', String((x.proyectos.proyectos ?? []).length))}
           </dl>
-          <p class="note">Onboarding is reviewed by hand by NDC: an organisation that is not approved
+          <p class="note">Onboarding is reviewed by hand by LNRE: an organisation that is not approved
             and active cannot publish, and that check is not automated. Nothing on this screen
             changes it.</p>
         </section>
@@ -2406,7 +2406,7 @@ export async function viewDevOrg() {
             when the closing is signed and the registration is recorded.</p>
           <p class="note">The team desk, inviting administrators, contributors and brokers by name,
             with their permissions, is <b>not built</b> either. Today a code is what designates who
-            sells, and NDC is who creates the accounts.</p>
+            sells, and LNRE is who creates the accounts.</p>
         </section>
       </div>`;
   });

@@ -911,7 +911,7 @@ async function loadView(name) {
         ? 'Registered ' + horasTexto(c.registro_horas) + ' ago · ' + (c.kyc_aprobado ? 'KYC cleared.' : c.reloj === 'pending' ? horasTexto(c.horas_restantes) + ' left of the 72-hour window.' : horasTexto(c.horas_vencidas) + ' past the 72-hour window — BlockEstate queue.')
         : 'No clock for this code.') + '</p></div>' +
       '<div class="dw-sec"><h2>Contracts</h2><div class="meta-chips">' +
-      ['ndc', 'blockestate', 'ustar'].map((a) => '<span class="chip ' + (contratos.includes(a) ? 'green' : '') + '">' + a + (contratos.includes(a) ? ' ✓' : ' · missing') + '</span>').join('') +
+      ['ndc', 'blockestate', 'ustar'].map((a) => '<span class="chip ' + (contratos.includes(a) ? 'green' : '') + '">' + ({ ndc: 'LNRE', blockestate: 'BlockEstate', ustar: 'USTAR' }[a] || a) + (contratos.includes(a) ? ' ✓' : ' · missing') + '</span>').join('') +
       '</div></div>' +
       '<div class="dw-actions">' +
       (c && !c.contrato_ustar && c.beneficiario_id ? '<button class="btn" id="eye-sign">Sign USTAR contract</button>' : '') +
@@ -1268,7 +1268,7 @@ export function viewCreadorAgencia({ query } = {}) {
           <span class="ca-lab">Partner desk</span>
           <h1>Creator <span class="ca-outline">agency</span></h1>
           <p>The network you run: what it earned, who is inside it, the KYC clock and the thread with
-          your BlockEstate agent. Read-only on approvals — those stay with NDC and BlockEstate.</p>
+          your BlockEstate agent. Read-only on approvals — those stay with LNRE and BlockEstate.</p>
         </div>
       </div>
       <nav class="ca-tabs" id="ca-tabs" aria-label="Creator agency">
