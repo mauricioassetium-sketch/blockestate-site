@@ -596,7 +596,7 @@ export async function viewPay(token) {
   view().innerHTML = `
     <div class="pay-caja">
       <div class="pay-marca">
-        <span><b>BlockEstate</b><i>Powered by NDC</i></span>
+        <span><b>BlockEstate</b></span>
       </div>
 
       <div class="pay-tarjeta">

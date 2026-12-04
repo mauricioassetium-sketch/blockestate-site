@@ -87,7 +87,6 @@ function renderBarra() {
       <svg class="mark" viewBox="0 0 256 256" role="img" aria-hidden="true"><use href="#logo"/></svg>
       <span class="brand-txt">
         <span class="brand-nombre">BlockEstate</span>
-        <i class="brand-por">Powered by NDC</i>
       </span>
     </a>
     <form class="bar-search" id="barra-buscar" role="search">

@@ -21,7 +21,7 @@ function banda(titulo, entradilla) {
   <header class="prosa-hero">
     <svg class="prosa-marca" viewBox="0 0 256 256" aria-hidden="true"><use href="#logo"></use></svg>
     <div class="prosa-inner">
-      <p class="prosa-eyebrow">BlockEstate · Powered by NDC</p>
+      <p class="prosa-eyebrow">BlockEstate</p>
       <h1>${titulo}</h1>
       ${entradilla ? `<p class="prosa-lede">${esc(entradilla)}</p>` : ''}
     </div>
