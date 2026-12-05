@@ -38,6 +38,23 @@ export const TIPOS = {
 
 export const ESTADOS_OBRA = { ready: 'Ready', off_plan: 'Off plan' };
 
+/**
+ * The three verticals of the catalogue. One project belongs to one only, because the buyer, the
+ * cycle and the ticket differ: a luxury lead is worth about ten investment leads. The notes are the
+ * short line the search menu prints under each name.
+ */
+export const VERTICALES = {
+  luxury: 'Luxury',
+  living: 'Living',
+  investment: 'Investment',
+};
+
+export const VERTICALES_NOTA = {
+  luxury: 'Few units, long cycle, non-resident buyer',
+  living: 'Families moving in, assisted decision',
+  investment: 'Higher volume, lower ticket, fast decision',
+};
+
 export const EMIRATOS = ['Abu Dhabi', 'Ajman', 'Dubai', 'Fujairah', 'Ras Al Khaimah', 'Sharjah', 'Umm Al Quwain'];
 
 export const AMENIDADES = {
