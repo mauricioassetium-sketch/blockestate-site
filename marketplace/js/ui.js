@@ -1,7 +1,7 @@
 /** Small view helpers: escaping, money, cards, toasts. No framework, no build step. */
 import { ACTIVOS_VER, activoElegido, cifraCripto, cifrasCripto, elegirActivo, equivalenteTexto, filsDe, fijarTasa, tasa, tasaPlausible, tasaTexto, fuenteTasa, cuando, unidadElegida } from './cambio.js';
 import { render } from './router.js';
-import { AMENIDADES, ESTADOS_OBRA, TIPOS, label } from './config.js';
+import { AMENIDADES, ESTADOS_OBRA, TIPOS, VERTICALES, label } from './config.js';
 import { store } from './store.js';
 import { api } from './api.js';
 // Las marcas de los canales, una sola vez para todo el portal: son las mismas que usa la ficha,
@@ -222,7 +222,7 @@ export function card(r) {
         <span class="price">${esc(r.precio_aed ?? money(r.precio_fils))}</span>
       </div>
       ${cifraCripto(r) ? `<div class="price-cripto"><b>${esc(cifraCripto(r))}</b><i>indicative</i></div>` : ''}
-      <div class="tipo">${esc(tipo)}</div>
+      <div class="tipo">${esc(tipo)}${r.proyecto?.vertical ? ` · ${esc(label(VERTICALES, r.proyecto.vertical))}` : ''}</div>
       <h3><a href="${enlace}">${esc(r.titulo)}</a></h3>
       <div class="specs">${specs(r)}</div>
       ${frases.length ? `<div class="frases">${frases.map((t) => esc(t)).join(' <i>|</i> ')}</div>` : ''}
