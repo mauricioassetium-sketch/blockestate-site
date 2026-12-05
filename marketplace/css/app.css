@@ -65,9 +65,21 @@ p{margin:.6rem 0}
    logo se ve igual en las dos casas. */
 .brand .mark{width:32px; height:32px}
 .brand .brand-nombre{letter-spacing:2px}
-.bar-search{flex:1; display:flex; min-width:0}
-.bar-search input{height:40px; border-radius:999px; background:var(--card); border-color:transparent}
+.bar-search{flex:1; display:flex; gap:8px; min-width:0}
+.bar-search input{flex:1; min-width:0; height:40px; border-radius:999px; background:var(--card); border-color:transparent}
 .bar-search input:focus{background:var(--white); border-color:var(--line-2)}
+/* The category menu of the bar: what the buyer is looking for travels with the words, so a search
+   for "villa" inside Investment never returns the luxury book by accident. */
+.bar-cat{position:relative; flex:none; display:flex; align-items:center}
+.bar-cat select{appearance:none; -webkit-appearance:none; height:40px; max-width:210px;
+  border:1px solid transparent; border-radius:999px; background:var(--card); padding:0 34px 0 16px;
+  font-size:.92rem; font-weight:600; color:var(--ink); cursor:pointer; text-overflow:ellipsis}
+.bar-cat select:hover{background:var(--white)}
+.bar-cat select:focus{outline:none; background:var(--white); border-color:var(--line-2)}
+.bar-cat i{position:absolute; right:14px; pointer-events:none; font-size:.6rem; color:var(--ink-45)}
+/* Below 1100 px the bar cannot hold brand, menu, search and the price switches: the menu folds
+   away and the search page keeps its own Category picker, so no control overlaps the wordmark. */
+@media (max-width:1100px){ .bar-cat{display:none} }
 .bar-actions{margin-left:auto; display:flex; align-items:center; gap:2px}
 .icon-btn{position:relative; width:44px; height:44px; display:inline-flex; align-items:center;
   justify-content:center; border-radius:50%; border:1px solid transparent; background:transparent;
@@ -942,7 +954,8 @@ body.sin-scroll{overflow:hidden}
 .hero-q svg{color:var(--ink-45); flex:none}
 .hero-q input{width:100%; min-height:46px; font-size:.95rem; border:0; outline:0; background:none; font-size:1rem}
 .hero-campos .btn{min-height:46px; padding-inline:1.7rem; border-radius:.85rem}
-.hero-filtros{display:grid; grid-template-columns:repeat(4,1fr); gap:8px; margin-top:8px}
+/* Five fields since the category menu joined the hero: location, type, price and beds, plus the book. */
+.hero-filtros{display:grid; grid-template-columns:repeat(5,1fr); gap:8px; margin-top:8px}
 .hero-filtros .control{flex:none; min-width:0}
 .hero-filtros .ctrl{background:var(--card); min-height:40px; font-size:.88rem}
 .hero-filtros .control label{font-size:.6rem; letter-spacing:.1em; margin-bottom:1px}
