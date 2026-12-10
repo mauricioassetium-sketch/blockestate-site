@@ -1,6 +1,6 @@
 /** The catalogue: the front page and the search. */
 import { api } from '../api.js';
-import { AMENIDADES, EMIRATOS, ESTADOS_OBRA, PAGE, TIPOS } from '../config.js';
+import { AMENIDADES, EMIRATOS, ESTADOS_OBRA, PAGE, TIPOS, VERTICALES, VERTICALES_NOTA } from '../config.js';
 import { card, empty, error, esc, ico, initPickers, loading, money, picker, toast } from '../ui.js';
 import { go } from '../router.js';
 import { store } from '../store.js';
@@ -51,6 +51,29 @@ const BANDAS = [
   ['', 'Any'], ['0-1000000', 'Up to 1M'], ['1000000-2000000', '1M to 2M'],
   ['2000000-5000000', '2M to 5M'], ['5000000-10000000', '5M to 10M'], ['10000000-', '10M and up'],
 ];
+/**
+ * The category menu: the three books the catalogue is split into, each with the line that says who
+ * buys it, and its live stock once the figures arrive.
+ */
+const OPCIONES_VERTICAL = Object.entries(VERTICALES).map(([valor, texto]) => ({
+  valor, texto, nota: VERTICALES_NOTA[valor],
+}));
+
+/** Writes the live stock of each book inside the option, without delaying the menu. */
+async function numerosDeVertical(id) {
+  try {
+    const { verticales } = await api.verticales();
+    const pop = view().querySelector(`#pop-${id}`);
+    if (!pop) return;
+    for (const v of verticales) {
+      const span = pop.querySelector(`.pop-opt[data-val="${v.vertical}"] span`);
+      if (span) {
+        span.innerHTML = `${esc(VERTICALES[v.vertical] ?? v.vertical)}<small>${v.total} ${v.total === 1 ? 'property' : 'properties'}</small>`;
+      }
+    }
+  } catch { /* the count is a nicety: the menu filters with or without it */ }
+}
+
 const bandaElegida = (min, max) => {
   const v = `${min}-${max}`;
   return BANDAS.some(([k]) => k === v) ? v : '';
@@ -168,6 +191,10 @@ export async function viewCatalog() {
           </form>
 
           <div class="hero-filtros">
+            ${picker('hero_vertical', {
+              label: 'Category', vacio: 'All categories',
+              grupos: [{ titulo: 'What you are looking for', opciones: OPCIONES_VERTICAL }],
+            })}
             ${picker('hero_emirato', {
               label: 'Location', vacio: 'All emirates',
               grupos: [{ opciones: EMIRATOS.map((e) => ({ valor: e, texto: e })) }],
@@ -297,6 +324,7 @@ export async function viewCatalog() {
     const q = (view().querySelector('#buscador input[name="q"]')?.value ?? '').trim();
     if (q) p.set('q', q);
     if (elegido.estado_obra) p.set('estado_obra', elegido.estado_obra);
+    if (elegido.hero_vertical) p.set('vertical', elegido.hero_vertical);
     if (elegido.hero_emirato) p.set('emirato', elegido.hero_emirato);
     if (elegido.hero_tipo) p.set('tipo', elegido.hero_tipo);
     if (elegido.hero_camas) p.set('habitaciones', elegido.hero_camas);
@@ -315,6 +343,7 @@ export async function viewCatalog() {
       irAlCatalogo();
     },
   });
+  numerosDeVertical('hero_vertical');
 
   // Las tres pestañas son una elección más del buscador: se marca la elegida y se va al catálogo.
   const pestanas = view().querySelectorAll('.hero-tabs [data-obra]');
@@ -363,6 +392,7 @@ const filtrosDe = (query) => ({
   emirato: query.get('emirato') ?? '',
   comunidad: query.get('comunidad') ?? '',
   tipo: query.get('tipo') ?? '',
+  vertical: query.get('vertical') ?? '',
   dev: query.get('desarrollador_id') ?? '',
   banda: bandaElegida(query.get('precio_min') ?? '', query.get('precio_max') ?? ''),
   habs: (query.get('habitaciones') ?? '').split(',').filter(Boolean),
@@ -382,7 +412,7 @@ let total = 0;
 let ultimos = [];
 let filtrosActuales = {};
 // The state of the controls that are pickers (the panel's fields are read from the DOM).
-let estado = { emirato: '', tipo: '', banda: '', orden: '', vista: 'lista', mob: '' };
+let estado = { emirato: '', tipo: '', vertical: '', banda: '', orden: '', vista: 'lista', mob: '' };
 // (el cerrojo por vista se retiró: initPickers ya sustituye su propio manejador)
 let contadorTimer;
 
@@ -397,6 +427,7 @@ function construir() {
   const p = new URLSearchParams();
   const q = leerPanel('#s-q');
   if (q) p.set('q', q);
+  if (estado.vertical) p.set('vertical', estado.vertical);
   if (estado.emirato) p.set('emirato', estado.emirato);
   if (estado.tipo) p.set('tipo', estado.tipo);
   if (estado.banda) {
@@ -432,13 +463,17 @@ export async function viewSearch(query) {
     return;
   }
   const f = filtrosDe(query);
-  estado = { emirato: f.emirato, tipo: f.tipo, banda: f.banda, orden: f.orden, vista: f.vista, mob: f.amueblado };
+  estado = { emirato: f.emirato, tipo: f.tipo, vertical: f.vertical, banda: f.banda, orden: f.orden, vista: f.vista, mob: f.amueblado };
 
   view().innerHTML = `
     <div class="wrap">
       ${tabsHtml(query)}
 
       <div class="controls">
+        ${picker('vertical', {
+          label: 'Category', vacio: 'All categories', valor: f.vertical,
+          grupos: [{ titulo: 'What you are looking for', opciones: OPCIONES_VERTICAL }],
+        })}
         ${picker('emirato', {
           label: 'Location', vacio: 'All emirates', valor: f.emirato,
           grupos: [{ opciones: EMIRATOS.map((e) => ({ valor: e, texto: e })) }],
@@ -645,6 +680,7 @@ export async function viewSearch(query) {
       f.emirato && { clave: 'emirato', texto: f.emirato },
       f.comunidad && { clave: 'comunidad', texto: f.comunidad },
       f.tipo && { clave: 'tipo', texto: TIPOS[f.tipo] ?? f.tipo },
+      f.vertical && { clave: 'vertical', texto: VERTICALES[f.vertical] ?? f.vertical },
       f.dev && { clave: 'desarrollador_id', texto: nombreDev },
       f.habs.length && { clave: 'habitaciones', texto: `${f.habs.join(', ')} bed${f.habs.length > 1 || f.habs[0] !== '1' ? 's' : ''}` },
       f.banosSet.length && { clave: 'banos', texto: `${f.banosSet.join(', ')} bath${f.banosSet.length > 1 || f.banosSet[0] !== '1' ? 's' : ''}` },
@@ -685,6 +721,7 @@ export async function viewSearch(query) {
     emirato: f.emirato || undefined,
     comunidad: f.comunidad || undefined,
     tipo: f.tipo || undefined,
+    vertical: f.vertical || undefined,
     estado_obra: f.estado_obra || undefined,
     habitaciones: f.habs.length ? f.habs : undefined,
     banos: f.banosSet.length ? f.banosSet : undefined,
@@ -708,6 +745,7 @@ export async function viewSearch(query) {
   }
 
   // The rail on the right, or the map, and the names the developer filter carries.
+  numerosDeVertical('vertical');
   const rail = estado.vista === 'mapa' ? null : await pintarRail('#rail');
   const select = view().querySelector('#s-dev');
   if (select && rail?.desarrolladores) {

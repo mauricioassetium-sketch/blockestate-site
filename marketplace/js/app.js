@@ -6,7 +6,7 @@
  * account, nothing else, because everything else is reachable from the account menu.
  */
 import { api } from './api.js';
-import { API_BASE } from './config.js';
+import { API_BASE, VERTICALES } from './config.js';
 import { engancharSellos } from './views/verysset.js';
 import { go, notFound, render, route, start } from './router.js';
 import { refrescarTasas, activoElegido, elegirActivo, unidadElegida, elegirUnidad } from './cambio.js';
@@ -76,6 +76,10 @@ function renderBarra() {
   const logged = store.logged();
   const favs = store.favs.size;
   const alertas = store.sin_leer ?? 0;
+  // The bar keeps what the buyer already asked for: landing on a category keeps the menu on it.
+  const enLaDireccion = new URLSearchParams((location.hash.split('?')[1] ?? ''));
+  const vActual = enLaDireccion.get('vertical') ?? '';
+  const qActual = enLaDireccion.get('q') ?? '';
 
   // El menú: en pantalla ancha el primer grupo viene abierto; en el teléfono vienen todos cerrados,
   // porque con uno abierto el panel mide 720 y el hueco que queda bajo el botón es de 678: el pie de
@@ -90,7 +94,15 @@ function renderBarra() {
       </span>
     </a>
     <form class="bar-search" id="barra-buscar" role="search">
-      <input type="search" name="q" placeholder="Search area, project or type" aria-label="Search the catalogue">
+      <span class="bar-cat">
+        <select name="vertical" id="barra-vertical" aria-label="What you are looking for">
+          ${[['', 'All categories'], ...Object.entries(VERTICALES)]
+            .map(([k, t]) => `<option value="${esc(k)}"${vActual === k ? ' selected' : ''}>${esc(t)}</option>`)
+            .join('')}
+        </select><i aria-hidden="true">▾</i>
+      </span>
+      <input type="search" name="q" placeholder="Search area, project or type" aria-label="Search the catalogue"
+        value="${esc(qActual)}">
     </form>
     <div class="bar-actions">
       <div class="bar-activo">${selectorActivo()}</div>
@@ -207,8 +219,13 @@ function renderBarra() {
 
   el.querySelector('#barra-buscar')?.addEventListener('submit', (e) => {
     e.preventDefault();
+    // The category menu travels with the words: the search is what the buyer chose to look in.
+    const p = new URLSearchParams();
     const q = e.target.q.value.trim();
-    go(`/search${q ? `?q=${encodeURIComponent(q)}` : ''}`);
+    const vertical = e.target.vertical.value;
+    if (q) p.set('q', q);
+    if (vertical) p.set('vertical', vertical);
+    go(`/search${p.toString() ? `?${p}` : ''}`);
   });
 }
 
@@ -351,6 +368,13 @@ if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
 window.addEventListener('hashchange', () => {
   window.scrollTo(0, 0);
   requestAnimationFrame(() => window.scrollTo(0, 0));
+  // The bar reads the page: a search inside Investment leaves the menu saying Investment, and the
+  // words the buyer typed stay in the box instead of vanishing on the way to the results.
+  const q = new URLSearchParams(location.hash.split('?')[1] ?? '');
+  const sel = document.querySelector('#barra-vertical');
+  if (sel) sel.value = q.get('vertical') ?? '';
+  const inp = document.querySelector('#barra-buscar input[name="q"]');
+  if (inp && document.activeElement !== inp) inp.value = q.get('q') ?? '';
 });
 // The rates come on their own, and they come again every ten minutes: a figure that has to be typed
 // by hand stops being a figure and becomes a chore the reader forgets.

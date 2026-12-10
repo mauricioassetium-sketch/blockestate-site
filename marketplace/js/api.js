@@ -76,6 +76,8 @@ export function urlDeMedio(u) {
 export const api = {
   // public catalogue
   search: (filtros) => req('GET', `/catalog/search${qs(filtros)}`, { auth: false }),
+  // The three books of the catalogue with their live stock, for the search menu.
+  verticales: () => req('GET', '/catalog/verticals', { auth: false }),
   // Resale: fichas publicadas de propietario. La pestaña se esconde si no hay ninguna.
   resale: (filtros) => req('GET', `/catalog/resale${qs(filtros)}`, { auth: false }),
   resaleCount: () => req('GET', '/catalog/resale/count', { auth: false }),
